@@ -1,0 +1,13 @@
+Categories:
+  - Internet
+License: MIT
+AuthorName: SusieeTheLinuxUser
+WebSite: https://github.com/SusieeTheLinuxUser/Lil-Ptero
+SourceCode: https://github.com/SusieeTheLinuxUser/Lil-Ptero
+IssueTracker: https://github.com/SusieeTheLinuxUser/Lil-Ptero/issues
+Changelog: https://github.com/SusieeTheLinuxUser/Lil-Ptero/releases
+
+AutoName: Pterodactyl Mobile
+
+# Only accept APKs signed with the Lil-Ptero release key.
+AllowedAPKSigningKeys: 940bcf557d80048ecd1bc7f2dd02de8f0d4591592b9922ee8f1af299754d56a6

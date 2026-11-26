@@ -1,0 +1,13 @@
+keystore.p12
+*.jks
+config.yml.secret
+tmp/
+repo/*.apk
+repo/
+archive/
+unsigned/
+stats/
+build/
+fdroid-*.log
+.env
+metadata/dev.susiee.lilptero/
