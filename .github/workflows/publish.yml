@@ -1,0 +1,61 @@
+name: Publish F-Droid repository
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+  repository_dispatch:
+    types: [lilptero-release]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install fdroidserver==2.4.6
+      - name: Check Android build tools
+        run: |
+          if ! compgen -G "$ANDROID_HOME/build-tools/*/apksigner" >/dev/null; then
+            echo "No apksigner found under $ANDROID_HOME/build-tools" >&2
+            exit 1
+          fi
+      - name: Write repository keystore
+        env:
+          FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+        run: printf '%s' "$FDROID_KEYSTORE_BASE64" | base64 -d > keystore.p12
+      - name: Update repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FDROID_KEYSTORE_PASS: ${{ secrets.FDROID_KEYSTORE_PASS }}
+          FDROID_KEY_PASS: ${{ secrets.FDROID_KEY_PASS }}
+        run: ./update.sh
+      - if: always()
+        run: rm -f keystore.p12
+      - name: Prepare Pages site
+        run: |
+          mkdir -p site
+          cp -a repo site/repo
+          printf '%s\n' '<!doctype html><meta http-equiv="refresh" content="0; url=https://github.com/SusieeTheLinuxUser/fdroid#readme"><a href="https://github.com/SusieeTheLinuxUser/fdroid#readme">Repository setup and information</a>' > site/index.html
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deployment
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
