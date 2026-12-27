@@ -10,9 +10,9 @@ Handoff notes for coding agents. User-facing docs are in README.md and CONTRIBUT
 
 ## Files
 
-- `update.sh`: downloads the latest Lil-Ptero release's APKs and store texts with `gh`, renames the APKs per CPU type, then runs `fdroid update` to write and sign the index in `repo/`.
+- `update.sh [lil_tag [drip_tag]]` stages both releases and their listings. Check the signed index has three Pterodactyl Mobile builds and one Drip build before replacing repo/. Keep icon.png neutral.
 - `config.yml`: fdroidserver config — repo URL/name, `keystore.p12`, passwords read from the `FDROID_KEYSTORE_PASS` / `FDROID_KEY_PASS` env vars, `archive_older: 0`.
-- `metadata/dev.susiee.lilptero.yml`: app metadata; `AllowedAPKSigningKeys` accepts only APKs signed with the Lil-Ptero release key.
+- Each metadata YAML pins its own APK certificate. Never change repo_url, repo_keyalias or the repo signing key when adding apps.
 - `.github/workflows/publish.yml`: installs `fdroidserver==2.4.6`, checks for `apksigner`, writes `keystore.p12` from the `FDROID_KEYSTORE_BASE64` secret, runs `./update.sh`, deploys `repo/` to GitHub Pages.
 - `qr.png`: QR code that adds this repo in an F-Droid client.
 - `.coderabbit.yaml`: CodeRabbit overrides — AI-written PRs are expected in this repo.
@@ -27,4 +27,4 @@ Handoff notes for coding agents. User-facing docs are in README.md and CONTRIBUT
 
 - The signing keystore and its passwords live only in Actions secrets (`FDROID_KEYSTORE_BASE64`, `FDROID_KEYSTORE_PASS`, `FDROID_KEY_PASS`) and an offline backup. Never commit them; `keystore.p12` is gitignored and `config.yml` reads the passwords from env vars.
 - Only the latest release is served (`archive_older: 0`).
-- `fdroid update` rejects any APK not signed with the Lil-Ptero release key (`AllowedAPKSigningKeys` in the metadata file).
+- Run `gh workflow run publish.yml -R SusieeTheLinuxUser/fdroid --ref main` for immediate updates. Otherwise the daily run picks up Drip.

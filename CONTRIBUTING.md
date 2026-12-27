@@ -1,10 +1,10 @@
 # Contributing
 
-This is SusieeTheLinuxUser's personal F-Droid repository. It serves Lil-Ptero (Pterodactyl Mobile), an Android app to view and control Minecraft servers on any Pterodactyl panel. The APKs come unchanged from Lil-Ptero's GitHub releases.
+This repository serves signed GitHub releases of Drip and Pterodactyl Mobile.
 
 ## Build and test
 
-There is no app code in this repo; "building" means refreshing the F-Droid index. CI (`.github/workflows/publish.yml`) checks that `apksigner` exists under `$ANDROID_HOME/build-tools`, installs fdroidserver, and runs `./update.sh`, which downloads the latest release's APKs and runs `fdroid update` to write and sign the index in `repo/`:
+There is no app code in this repo; "building" means refreshing the F-Droid index. CI (`.github/workflows/publish.yml`) checks that `apksigner` exists under `$ANDROID_HOME/build-tools`, installs fdroidserver, and runs `./update.sh`, which downloads both releases and runs `fdroid update` to write and sign the index in `repo/`:
 
 ```sh
 pip install fdroidserver==2.4.6

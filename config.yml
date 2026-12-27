@@ -2,11 +2,11 @@
 # Safe to commit: the passwords come from environment variables and the
 # keystore (keystore.p12) is gitignored. CI writes both from Actions secrets.
 repo_url: https://susieethelinuxuser.github.io/fdroid/repo
-repo_name: Lil-Ptero
+repo_name: Susiee's apps
+repo_icon: icon.png
 repo_description: >-
-  Susiee's own F-Droid repository for Lil-Ptero (Pterodactyl Mobile). The APKs
-  are the signed releases from github.com/SusieeTheLinuxUser/Lil-Ptero, the same
-  signature official F-Droid will use.
+  Android apps by Susiee, including Drip for tracking subscriptions and
+  Pterodactyl Mobile for managing game servers.
 archive_older: 0
 
 repo_keyalias: lilptero-repo
