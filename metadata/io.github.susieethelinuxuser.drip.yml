@@ -1,0 +1,10 @@
+Categories:
+  - Money
+License: MIT
+AuthorName: SusieeTheLinuxUser
+SourceCode: https://github.com/SusieeTheLinuxUser/drip
+IssueTracker: https://github.com/SusieeTheLinuxUser/drip/issues
+Changelog: https://github.com/SusieeTheLinuxUser/drip/releases
+
+AutoName: Drip
+AllowedAPKSigningKeys: e86b337682a665635dc0a057e999dd3400cb79b2ac85dc4786469511804537db

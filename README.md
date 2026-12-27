@@ -1,6 +1,6 @@
-# Lil-Ptero F-Droid repo
+# Susiee's apps
 
-My own F-Droid repository. It serves [Lil-Ptero (Pterodactyl Mobile)](https://github.com/SusieeTheLinuxUser/Lil-Ptero), an Android app to view and control Minecraft servers on any Pterodactyl panel.
+My F-Droid repository includes [Drip](https://github.com/SusieeTheLinuxUser/drip) for tracking subscriptions and [Pterodactyl Mobile](https://github.com/SusieeTheLinuxUser/Lil-Ptero) for managing game servers.
 
 ## Get it on my F-Droid repo
 
@@ -16,13 +16,16 @@ On your phone, tap the button above or scan the QR code. If F-Droid is installed
 
 To add it by hand: open the repositories screen of your F-Droid client, add a new repo, and paste the address and fingerprint.
 
-The APKs are the signed releases from [Lil-Ptero's GitHub releases](https://github.com/SusieeTheLinuxUser/Lil-Ptero/releases), unchanged (app signing key SHA-256 `940bcf557d80048ecd1bc7f2dd02de8f0d4591592b9922ee8f1af299754d56a6`). So an app installed from here and one installed from GitHub are the same app, and updates work across both.
+After adding the repo, refresh F-Droid and search for **Drip** or **Pterodactyl Mobile**. Already have this repo? Just refresh it. The address and fingerprint are unchanged.
 
-## How it works
+## Updates
 
-- [`update.sh`](update.sh) downloads the latest Lil-Ptero release's APKs (one per CPU type) and its store texts, then runs `fdroid update` from [fdroidserver](https://gitlab.com/fdroid/fdroidserver), which writes and signs the index in `repo/`.
-- [`.github/workflows/publish.yml`](.github/workflows/publish.yml) runs it and deploys `repo/` to GitHub Pages: on every push, once a day, by hand, and when Lil-Ptero's release workflow sends a `lilptero-release` event.
-- The index is signed with a repo key (separate from the app key). The keystore and its passwords are only in this repo's Actions secrets (`FDROID_KEYSTORE_BASE64`, `FDROID_KEYSTORE_PASS`, `FDROID_KEY_PASS`) and an offline backup. They are never committed; `config.yml` reads the passwords from environment variables.
-- `metadata/dev.susiee.lilptero.yml` only accepts APKs signed with the Lil-Ptero release key (`AllowedAPKSigningKeys`).
+The APKs come unchanged from [Drip releases](https://github.com/SusieeTheLinuxUser/drip/releases) and [Pterodactyl Mobile releases](https://github.com/SusieeTheLinuxUser/Lil-Ptero/releases). You can switch between GitHub and F-Droid for updates.
 
-Only the latest release is served.
+[`update.sh`](update.sh) downloads both latest releases and their store listings. Each app has its own allowed signing certificate in [metadata](metadata). The repo key signs the index separately. Only a complete index with both apps and all three Pterodactyl Mobile builds goes live.
+
+[GitHub Pages](.github/workflows/publish.yml) updates daily, on pushes to main, on the lilptero-release event and by hand. To publish immediately after either release, run:
+
+```sh
+gh workflow run publish.yml -R SusieeTheLinuxUser/fdroid --ref main
+```
