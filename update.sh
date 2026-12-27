@@ -12,8 +12,25 @@ done
 
 # Build from scratch so a failed download cannot reuse yesterday's files.
 root=$PWD
+read -r -a fdroid_cmd <<< "${FDROID:-fdroid}"
+if [[ ${fdroid_cmd[0]} == */* && ${fdroid_cmd[0]} != /* ]]; then
+  fdroid_cmd[0]="$root/${fdroid_cmd[0]}"
+fi
 stage=$(mktemp -d "$root/.publish.XXXXXXXX")
-trap 'rm -rf "$stage"' EXIT
+cleanup() {
+  trap '' HUP INT TERM
+  if [[ -d "$stage/previous" && ! -e "$root/repo" ]]; then
+    mv "$stage/previous" "$root/repo" || {
+      echo "Restore failed. Previous repository saved in $stage/previous" >&2
+      return 1
+    }
+  fi
+  rm -rf "$stage"
+}
+trap cleanup EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
 mkdir -p "$stage"/{metadata,repo}
 cp metadata/*.yml "$stage/metadata/"
 cp icon.png "$stage/"
@@ -42,7 +59,7 @@ store_listing "$lil" "$lil_tag" dev.susiee.lilptero en-US
 gh release download "$drip_tag" --repo "$drip" --pattern "drip-$drip_tag.apk" --dir repo
 store_listing "$drip" "$drip_tag" io.github.susieethelinuxuser.drip en-US pl-PL
 
-"${FDROID:-fdroid}" update
+"${fdroid_cmd[@]}" update
 # fdroidserver can skip APKs with unexpected signatures without failing the run.
 jq -e --arg lil "${lil_tag#v}" --arg drip "${drip_tag#v}" '
   def versions($id): [.packages[$id].versions[].manifest.versionName];
