@@ -11,3 +11,4 @@ build/
 fdroid-*.log
 .env
 metadata/dev.susiee.lilptero/
+.publish.*/
